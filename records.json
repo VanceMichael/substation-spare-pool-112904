@@ -1,0 +1,218 @@
+{
+  "parts": [
+    {
+      "id": "J1",
+      "model": "seal",
+      "version": "v3",
+      "match": "y1",
+      "owner": "pool",
+      "status": "transit"
+    },
+    {
+      "id": "J2",
+      "model": "seal",
+      "version": "v4",
+      "match": "y1",
+      "owner": "pool",
+      "status": "available"
+    },
+    {
+      "id": "J3",
+      "model": "collar",
+      "version": "v4",
+      "match": "y1",
+      "owner": "pool",
+      "status": "available"
+    },
+    {
+      "id": "J4",
+      "model": "seal",
+      "version": "v4",
+      "match": "y2",
+      "owner": "pool",
+      "status": "installed"
+    },
+    {
+      "id": "J5",
+      "model": "collar",
+      "version": "v3",
+      "match": "y2",
+      "owner": "pool",
+      "status": "available"
+    },
+    {
+      "id": "J6",
+      "model": "seal",
+      "version": "v4",
+      "match": "y1",
+      "owner": "seller",
+      "status": "inbound"
+    }
+  ],
+  "certs": [
+    {
+      "id": "CERT1",
+      "version": "v3",
+      "approved": true,
+      "days": [
+        1,
+        30
+      ],
+      "uses": [
+        "reserve",
+        "install"
+      ],
+      "revision": 1
+    },
+    {
+      "id": "CERT2",
+      "version": "v4",
+      "approved": true,
+      "days": [
+        1,
+        35
+      ],
+      "uses": [
+        "reserve",
+        "install"
+      ],
+      "revision": 1
+    },
+    {
+      "id": "CERT3",
+      "version": "v3",
+      "approved": true,
+      "days": [
+        1,
+        16
+      ],
+      "uses": [
+        "reserve"
+      ],
+      "revision": 2
+    }
+  ],
+  "demands": [
+    {
+      "id": "D1",
+      "station": "ridge",
+      "slot": [
+        15,
+        20
+      ],
+      "needed": [
+        "seal",
+        "collar"
+      ],
+      "pairs": true
+    },
+    {
+      "id": "D2",
+      "station": "field",
+      "slot": [
+        16,
+        22
+      ],
+      "needed": [
+        "seal",
+        "collar"
+      ],
+      "pairs": true
+    },
+    {
+      "id": "D3",
+      "station": "plain",
+      "slot": [
+        17,
+        27
+      ],
+      "needed": [
+        "seal"
+      ],
+      "pairs": false
+    }
+  ],
+  "movements": [
+    {
+      "id": "M1",
+      "demand": "D1",
+      "part": "J1",
+      "transfer": "pickup",
+      "at": 13,
+      "holder": "carrier-f"
+    },
+    {
+      "id": "M2",
+      "demand": "D1",
+      "part": "J1",
+      "transfer": "arrived",
+      "at": 17,
+      "holder": "ridge"
+    },
+    {
+      "id": "M3",
+      "demand": "D2",
+      "part": "J4",
+      "transfer": "installed",
+      "at": 15,
+      "holder": "field"
+    },
+    {
+      "id": "M4",
+      "demand": "D2",
+      "part": "J4",
+      "transfer": "removed",
+      "at": 21,
+      "holder": "field"
+    }
+  ],
+  "purchase": [
+    {
+      "id": "P-A",
+      "vendor": "seller",
+      "demand": "D1",
+      "order": "P1",
+      "status": "seen",
+      "at": 15,
+      "part": null
+    },
+    {
+      "id": "P-B",
+      "vendor": "seller",
+      "demand": "D1",
+      "order": "P1",
+      "status": "cancel_requested",
+      "at": 16,
+      "part": null
+    },
+    {
+      "id": "P-C",
+      "vendor": "seller",
+      "demand": "D1",
+      "order": "P1",
+      "status": "received",
+      "at": 17,
+      "part": "J6"
+    }
+  ],
+  "warranty": [
+    {
+      "id": "CON1",
+      "part": "J4",
+      "warranty_until": 27,
+      "seller": "seller",
+      "valid_uses": [
+        "install"
+      ]
+    },
+    {
+      "id": "CON2",
+      "part": "J1",
+      "warranty_until": 24,
+      "seller": "other",
+      "valid_uses": [
+        "install"
+      ]
+    }
+  ]
+}
