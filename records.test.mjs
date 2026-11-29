@@ -12,7 +12,7 @@ test('来件各自有可复查的原始记录编号', () => {
   }
 });
 
-const references = [["movements", "part", "parts"], ["movements", "demand", "demands"], ["purchase", "demand", "demands"], ["warranty", "part", "parts"]];
+const references = [["movements", "part", "parts"], ["movements", "demand", "demands"], ["purchase", "demand", "demands"], ["warranty", "part", "parts"], ["certs", "supersedes", "certs"], ["parts", "acquired_under", "warranty"]];
 for (const [source, field, target] of references) {
   test(`${source}.${field} 的标识在 ${target} 中有来源`, () => {
     const ids = new Set(all[target].map(row => row.id));
@@ -40,4 +40,14 @@ test('本地回报接口按外部原样交付报文', async () => {
     server.closeAllConnections();
     await closed;
   }
+});
+
+test('合成来件含可以交叉核对的原始事实', () => {
+  const [seen, requested, received] = all.purchase;
+  assert.equal(seen.order, requested.order);
+  assert.equal(requested.order, received.order);
+  assert.ok(all.purchase.some(item => item.status === 'cancel_ack' && item.order !== seen.order));
+  const revision = all.certs.find(item => item.supersedes);
+  assert.equal(revision.recorded, requested.at);
+  assert.ok(all.movements.some(item => item.part === 'J1' && item.transfer === 'return_picked_up'));
 });

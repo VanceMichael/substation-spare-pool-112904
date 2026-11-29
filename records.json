@@ -30,7 +30,8 @@
       "version": "v4",
       "match": "y2",
       "owner": "pool",
-      "status": "installed"
+      "status": "installed",
+      "current_holder": "field"
     },
     {
       "id": "J5",
@@ -46,7 +47,8 @@
       "version": "v4",
       "match": "y1",
       "owner": "seller",
-      "status": "inbound"
+      "status": "inbound",
+      "acquired_under": "CON3"
     }
   ],
   "certs": [
@@ -89,7 +91,9 @@
       "uses": [
         "reserve"
       ],
-      "revision": 2
+      "revision": 2,
+      "recorded": 16,
+      "supersedes": "CERT1"
     }
   ],
   "demands": [
@@ -104,7 +108,8 @@
         "seal",
         "collar"
       ],
-      "pairs": true
+      "pairs": true,
+      "use": "install"
     },
     {
       "id": "D2",
@@ -117,7 +122,8 @@
         "seal",
         "collar"
       ],
-      "pairs": true
+      "pairs": true,
+      "use": "install"
     },
     {
       "id": "D3",
@@ -129,7 +135,8 @@
       "needed": [
         "seal"
       ],
-      "pairs": false
+      "pairs": false,
+      "use": "reserve"
     }
   ],
   "movements": [
@@ -164,6 +171,30 @@
       "transfer": "removed",
       "at": 21,
       "holder": "field"
+    },
+    {
+      "id": "M5",
+      "demand": "D1",
+      "part": "J1",
+      "transfer": "arrival_rejected",
+      "at": 17,
+      "holder": "ridge"
+    },
+    {
+      "id": "M6",
+      "demand": "D1",
+      "part": "J1",
+      "transfer": "return_picked_up",
+      "at": 18,
+      "holder": "carrier-f"
+    },
+    {
+      "id": "M7",
+      "demand": "D2",
+      "part": "J4",
+      "transfer": "inspection_hold",
+      "at": 22,
+      "holder": "pool"
     }
   ],
   "purchase": [
@@ -193,6 +224,24 @@
       "status": "received",
       "at": 17,
       "part": "J6"
+    },
+    {
+      "id": "P-D",
+      "vendor": "seller",
+      "demand": "D3",
+      "order": "P2",
+      "status": "seen",
+      "at": 16,
+      "part": null
+    },
+    {
+      "id": "P-E",
+      "vendor": "seller",
+      "demand": "D3",
+      "order": "P2",
+      "status": "cancel_ack",
+      "at": 19,
+      "part": null
     }
   ],
   "warranty": [
@@ -213,6 +262,26 @@
       "valid_uses": [
         "install"
       ]
+    },
+    {
+      "id": "CON3",
+      "part": "J6",
+      "warranty_until": 34,
+      "seller": "seller",
+      "valid_uses": [
+        "install"
+      ]
+    }
+  ],
+  "vendor_terms": [
+    {
+      "id": "VT1",
+      "vendor": "seller",
+      "price_cents": 285000,
+      "order": "P1",
+      "cancel_until": 17,
+      "dispatched_day": 16,
+      "received_paid_cents": 285000
     }
   ]
 }
